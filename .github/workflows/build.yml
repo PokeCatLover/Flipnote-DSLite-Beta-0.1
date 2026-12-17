@@ -1,0 +1,22 @@
+name: Build Nintendo DS ROM
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Build .nds
+        run: make
+      - name: Upload .nds artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Flipnote-DSLite-NDS
+          path: flipnote_ds.nds
+          if-no-files-found: error
