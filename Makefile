@@ -13,4 +13,4 @@ ASFLAGS := $(ARCH)
 LDFLAGS := -specs=ds_arm9.specs $(ARCH) -Wl,--gc-sections
 LIBS := -lnds9
 
-include $(DEVKITPRO)/libnds/include/nds_rules
+include $(DEVKITARM)/ds_rules
